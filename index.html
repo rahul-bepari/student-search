@@ -8,9 +8,57 @@
   li { margin: 12px 0; }
 </style>
 <h1>Student Search</h1>
+<p>Demo: the search results are sample listings.</p>
 <input id="q" placeholder="Try: software intern, chakri, চাকরি">
 <ul id="results"></ul>
+
+<h2>Job portals</h2>
+<ul id="portals"></ul>
+
 <script>
+  const portals = [
+    ["Bdjobs", "https://bdjobs.com/h/"],
+    ["Skill Jobs", "https://skill.jobs/"],
+    ["Shomvob", "https://app.shomvob.co/single-company-description/?id=8023"],
+    ["Bikroy Jobs", "https://bikroy.com/jobs"],
+    ["Prothom Alo Chakri", "https://www.prothomalo.com/chakri"],
+    ["Careerjet", "https://www.careerjet.com.bd/"],
+    ["Job.com.bd", "https://www.job.com.bd/"],
+    ["Alljobs by Teletalk", "https://alljobs.teletalk.com.bd/"],
+    ["Nextjobz", "https://nextjobz.com.bd/"],
+    ["BRAC Careers", "https://careers.brac.net/"],
+    ["Dhaka Careers", "https://dhakacareers.com/"],
+    ["Kamla BD", "https://kamla.bd/en"],
+    ["BD Jobs Today", "https://m.bdjobstoday.com/"],
+    ["BD Govt Jobs", "https://bdgovtjobs.com/"],
+    ["Chakri Khobor", "https://chakrikhobor.com/"],
+    ["Chakrir Offer", "https://chakriroffer.com/"],
+    ["NRB Jobs", "https://nrbjobs.com/"],
+    ["2piJobs", "https://2pijobs.com/"],
+    ["Shadin Jobs", "https://shadinjobs.com/"],
+    ["Job Bangla", "https://jobbangla.bd/en/jobs/type/internship"],
+    ["Ejobs Bangladesh", "https://www.ejobs.com.bd/browse-jobs?type=internship"],
+    ["NextIntern", "https://www.nextinternbd.com/browse"],
+    ["Fresherz", "https://www.fresherzjob.com/"],
+    ["The CV Guy", "https://thecvguy.net/category/internships/"],
+    ["Dohaj", "https://dohaj.com/"],
+    ["Youth Opportunities", "https://www.youthop.com/"],
+    ["UGC ICSETEP Internships", "https://ssiicsetep.ugc.gov.bd/internship"],
+  ];
+
+  document.getElementById("portals").replaceChildren(
+    ...portals.map(([name, url]) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = name;
+      a.target = "_blank";
+      a.rel = "noopener";
+      li.append(a);
+      return li;
+    })
+  );
+
   const input = document.getElementById("q");
   const list = document.getElementById("results");
 
