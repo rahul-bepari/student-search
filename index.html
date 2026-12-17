@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Search</title>
+<style>
+  body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; }
+  li { margin: 12px 0; }
+</style>
+<h1>Student Search</h1>
+<input id="q" placeholder="Try: software intern, chakri, চাকরি">
+<ul id="results"></ul>
+<script>
+  const input = document.getElementById("q");
+  const list = document.getElementById("results");
+
+  input.addEventListener("input", async () => {
+    const q = input.value;
+    const res = await fetch("/search?q=" + encodeURIComponent(q));
+    const posts = await res.json();
+    if (q !== input.value) return;
+
+    list.replaceChildren(
+      ...posts.map((p) => {
+        const li = document.createElement("li");
+        li.textContent = `${p.title} | ${p.org} | Deadline: ${p.deadline}`;
+        return li;
+      })
+    );
+  });
+</script>
