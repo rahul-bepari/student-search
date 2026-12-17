@@ -61,6 +61,17 @@
 
   const input = document.getElementById("q");
   const list = document.getElementById("results");
+    input.addEventListener("input", () => {
+    const q = input.value.trim();
+    document.querySelectorAll("#portals a").forEach((a, i) => {
+      const [name, url] = portals[i];
+      const site = new URL(url).hostname.replace(/^(www|m)\./, "");
+      a.href = q
+        ? "https://www.google.com/search?q=" + encodeURIComponent(`${q} site:${site}`)
+        : url;
+      a.textContent = q ? `Search "${q}" on ${name}` : name;
+    });
+  });
 
   input.addEventListener("input", async () => {
     const q = input.value;
