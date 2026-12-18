@@ -1,6 +1,12 @@
 const fs = require("fs");
 
-const APPNAME = "rahulbepari-studentsearch-7k3q";
+
+const APPNAME = process.env.RELIEFWEB_APPNAME;
+if (!APPNAME) {
+  console.log("Set RELIEFWEB_APPNAME first");
+  process.exit(1);
+}
+
 
 async function main() {
   const res = await fetch(
