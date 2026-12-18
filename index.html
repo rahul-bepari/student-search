@@ -8,7 +8,7 @@
   li { margin: 12px 0; }
 </style>
 <h1>Student Search</h1>
-<p>Demo: the search results are sample listings.</p>
+<p>Real listings from ReliefWeb (mostly NGO jobs). More sources are coming.</p>
 <input id="q" placeholder="Try: software intern, chakri, চাকরি">
 <ul id="results"></ul>
 
@@ -82,7 +82,11 @@
     list.replaceChildren(
       ...posts.map((p) => {
         const li = document.createElement("li");
-        li.textContent = `${p.title} | ${p.org} | Deadline: ${p.deadline}`;
+                const a = document.createElement("a");
+        a.href = p.url || "#";
+        a.target = "_blank";
+        a.textContent = `${p.title} | ${p.org} | Deadline: ${p.deadline}`;
+        li.append(a);
         return li;
       })
     );
